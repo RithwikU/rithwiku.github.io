@@ -10,12 +10,14 @@ description: Places Rithwik Udayagiri has been.
       <h6 class="eyebrow">Places I've been</h6>
       <h1 class="display">Travels</h1>
     </div>
-    <p class="lede">Pick a place to see what it looked like. Drag to pan, scroll or pinch to zoom.<span class="edit-only" hidden> Add a place by typing its coordinates or picking it straight off the map.</span></p>
+    <p class="lede">Pick a place to fly there and see what it looked like. Drag to spin the globe, scroll or pinch to zoom.<span class="edit-only" hidden> Add a place by typing its coordinates or picking it straight off the map.</span></p>
   </div>
 
   <div class="travels-map" data-base="{{ '/' | relative_url }}">
     <div class="map-stage" id="map-stage">
-      <svg id="map" role="img" aria-label="World map with pins for places visited"></svg>
+      <canvas class="globe" id="globe" role="img" aria-label="Globe with pins for places visited"></canvas>
+      <div class="globe-pins" id="globe-pins"></div>
+      <div class="globe-reveal" id="globe-reveal" hidden></div>
       <div class="map-ctrls">
         <button type="button" id="zin" title="Zoom in" aria-label="Zoom in">+</button>
         <button type="button" id="zout" title="Zoom out" aria-label="Zoom out">−</button>
@@ -62,6 +64,16 @@ description: Places Rithwik Udayagiri has been.
     </div>
   </div>
 </section>
+
+<dialog class="lightbox" id="lightbox" aria-label="Photo">
+  <figure>
+    <img alt="">
+    <figcaption><span class="lb-cap"></span><span class="lb-count meta"></span></figcaption>
+  </figure>
+  <button type="button" class="lb-nav lb-prev" aria-label="Previous photo">←</button>
+  <button type="button" class="lb-nav lb-next" aria-label="Next photo">→</button>
+  <button type="button" class="lb-close" aria-label="Close">×</button>
+</dialog>
 
 <script id="travels-data" type="application/json">{{ site.data.travels | jsonify }}</script>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>

@@ -35,7 +35,7 @@
   // Bump SEED_VERSION whenever an entry is added below, and tag that entry with
   // the new number in `since`. Installs that already hold a list pick up only
   // the entries newer than the version they last saw -- see loadState.
-  var SEED_VERSION = 3;
+  var SEED_VERSION = 4;
 
   var SEED = [
     { since: 1, name: 'Poople', url: 'https://poople.io/', glyph: '\uD83D\uDCA9', accent: '#e0af68' },
@@ -52,7 +52,10 @@
     // older platforms draw a tofu box and want '\uD83E\uDD5B' instead. The accent
     // is cosmetic here -- only .tile-glyph.is-symbol reads --tile-accent, so a
     // colour emoji ignores it.
-    { since: 3, name: 'Pourly', url: 'https://playpourly.com/', glyph: '\uD83E\uDED7', accent: '#7dcfff' }
+    { since: 3, name: 'Pourly', url: 'https://playpourly.com/', glyph: '\uD83E\uDED7', accent: '#7dcfff' },
+    // U+1F3CE racing car, kept with its U+FE0F variation selector: without it
+    // the car can render as a monochrome text glyph instead of colour emoji.
+    { since: 4, name: 'Lapdle', url: 'https://lapdle.com/', glyph: '\uD83C\uDFCE\uFE0F', accent: '#f7768e' }
   ];
 
   /* ---------------------------------------------------------------- storage */

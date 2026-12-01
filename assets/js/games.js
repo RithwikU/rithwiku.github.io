@@ -35,7 +35,7 @@
   // Bump SEED_VERSION whenever an entry is added below, and tag that entry with
   // the new number in `since`. Installs that already hold a list pick up only
   // the entries newer than the version they last saw -- see loadState.
-  var SEED_VERSION = 4;
+  var SEED_VERSION = 5;
 
   var SEED = [
     { since: 1, name: 'Poople', url: 'https://poople.io/', glyph: '\uD83D\uDCA9', accent: '#e0af68' },
@@ -55,7 +55,12 @@
     { since: 3, name: 'Pourly', url: 'https://playpourly.com/', glyph: '\uD83E\uDED7', accent: '#7dcfff' },
     // U+1F3CE racing car, kept with its U+FE0F variation selector: without it
     // the car can render as a monochrome text glyph instead of colour emoji.
-    { since: 4, name: 'Lapdle', url: 'https://lapdle.com/', glyph: '\uD83C\uDFCE\uFE0F', accent: '#f7768e' }
+    { since: 4, name: 'Lapdle', url: 'https://lapdle.com/', glyph: '\uD83C\uDFCE\uFE0F', accent: '#f7768e' },
+    // U+2708 is a BMP character that defaults to TEXT presentation, so the
+    // U+FE0F selector is load-bearing here: without it this renders as a
+    // monochrome glyph rather than the colour aeroplane.
+    { since: 5, name: 'Plain', url: 'https://playplain.app/', glyph: '\u2708\uFE0F', accent: '#7dcfff' },
+    { since: 5, name: 'Krillion', url: 'https://krillion.io/', glyph: '\uD83E\uDD90', accent: '#f7768e' }
   ];
 
   /* ---------------------------------------------------------------- storage */
